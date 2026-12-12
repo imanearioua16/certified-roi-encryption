@@ -28,21 +28,21 @@ Script comments and console output are in French; the paper is in English.
 
 | Script | Paper | Output folder |
 |---|---|---|
-| `scripts/test_marge_conforme.py` | Sec. 7.2 (Q1), validity of the calibrated margin; trains the U-Net | `resultats_etape2/` |
-| `scripts/test_robustesse_marge.py` | Sec. 7.3 (Q2), preliminary runs with weaker models | `resultats_etape2b/` |
-| `scripts/test_sous_segmentation.py` | Sec. 7.2-7.3, Table 3, Figs. 2-3 (five segmentation scenarios) | `resultats_etape2c/` |
-| `scripts/high_probability_calibration.py` | Sec. 7.2, Table on the high-probability (RCPS) variant | console |
-| `scripts/test_chiffrement_tuiles_v2.py` | Sec. 7.4 (Q3): construction, correctness, cost, distinguishers, tampering, Fig. 4 | `resultats_etape3b/` |
-| `scripts/test_ablation_autonome.py` | Sec. 7.5 (Q4): tile size and protection rule | `resultats_etape4/` |
-| `scripts/test_comparaison_etat_art.py` | Comparison with box-based and fixed-margin strategies | `resultats_etape5/` |
-| `figures/make_figs.py` | Figs. 2-3 and Table 3 from the statistics of `test_sous_segmentation.py` | current folder |
+| `test_marge_conforme.py` | Sec. 7.2 (Q1), validity of the calibrated margin; trains the U-Net | `resultats_etape2/` |
+| `test_robustesse_marge.py` | Sec. 7.3 (Q2), preliminary runs with weaker models | `resultats_etape2b/` |
+| `test_sous_segmentation.py` | Sec. 7.2-7.3, Table 3, Figs. 2-3 (five segmentation scenarios) | `resultats_etape2c/` |
+| `high_probability_calibration.py` | Sec. 7.2, Table on the high-probability (RCPS) variant | console |
+| `test_chiffrement_tuiles_v2.py` | Sec. 7.4 (Q3): construction, correctness, cost, distinguishers, tampering, Fig. 4 | `resultats_etape3b/` |
+| `test_ablation_autonome.py` | Sec. 7.5 (Q4): tile size and protection rule | `resultats_etape4/` |
+| `test_comparaison_etat_art.py` | Sec. 7.3 (Q2), Table on the region-selection rules of prior schemes | `resultats_etape5/` |
+| `make_figs.py` | Figs. 2-3 and Table 3 from the statistics of `test_sous_segmentation.py` | current folder |
 
 Typical use:
 
-    python scripts/test_sous_segmentation.py --data_root /tmp/data
-    python scripts/high_probability_calibration.py resultats_etape2c/stats_sous_segmentation.npz
-    python figures/make_figs.py resultats_etape2c/stats_sous_segmentation.npz
-    python scripts/test_chiffrement_tuiles_v2.py --data_root /tmp/data --r_hat 4
+    python test_sous_segmentation.py --data_root /tmp/data
+    python high_probability_calibration.py resultats_etape2c/stats_sous_segmentation.npz
+    python make_figs.py resultats_etape2c/stats_sous_segmentation.npz
+    python test_chiffrement_tuiles_v2.py --data_root /tmp/data --r_hat 4
 
 ## Notes
 
